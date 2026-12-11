@@ -1,0 +1,1681 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+    <meta charset="UTF-8">
+    <title>Kalthi Store | Next-Gen Mobile Accessories & Fast Power</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        obsidian: {
+                            950: '#07090D',
+                            900: '#0D1117',
+                            850: '#131822',
+                            800: '#1A2230',
+                        },
+                        emerald: {
+                            400: '#34D399',
+                            500: '#10B981',
+                            600: '#059669',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom Scrollbar & Glass Utilities */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #07090D;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1E293B;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #10B981;
+        }
+        .glass-panel {
+            background: rgba(13, 17, 23, 0.78);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+        .emerald-glow {
+            box-shadow: 0 0 35px -8px rgba(16, 185, 129, 0.35);
+        }
+    </style>
+</head>
+<body class="bg-obsidian-950 text-slate-100 font-sans antialiased selection:bg-emerald-500 selection:text-obsidian-950">
+
+    <!-- Top Utility Bar -->
+    <div class="bg-obsidian-900 border-b border-white/5 text-xs py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row justify-between items-center gap-1.5 text-slate-400">
+            <div class="flex items-center gap-2">
+                <span class="inline-flex h-2 w-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                <span>Free UK Tracked Shipping over <strong class="text-white">£25</strong> • Same-Day Click & Collect</span>
+            </div>
+            <div class="flex items-center gap-4">
+                <a href="tel:07440507262" class="hover:text-emerald-400 transition flex items-center gap-1.5 font-medium text-slate-300">
+                    <i class="ph-fill ph-phone-call text-emerald-400"></i> 07440507262
+                </a>
+                <span class="hidden md:inline text-white/10">|</span>
+                <a href="#store-location" class="hidden md:flex items-center gap-1.5 hover:text-emerald-400 transition">
+                    <i class="ph-fill ph-map-pin text-emerald-400"></i> 18 Buttermere Close, MK42 8JU
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Frosted Glass Header -->
+    <header class="sticky top-0 z-40 glass-panel border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20 gap-3">
+                
+                <!-- Brand Identity -->
+                <a href="#" onclick="resetFilters()" class="flex items-center gap-3 shrink-0 group">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center text-obsidian-950 shadow-lg shadow-emerald-500/20 group-hover:scale-105 transition">
+                        <i class="ph-bold ph-lightning text-2xl"></i>
+                    </div>
+                    <div>
+                        <span class="font-display text-xl sm:text-2xl font-bold tracking-tight text-white block leading-none">KALTHI<span class="text-emerald-400">.STORE</span></span>
+                        <span class="text-[10px] font-semibold text-slate-400 tracking-[0.2em] uppercase mt-0.5 block">Mobile Tech Lab</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Search Input -->
+                <div class="hidden lg:flex flex-1 max-w-md mx-6">
+                    <div class="relative w-full group">
+                        <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-emerald-400 transition text-lg"></i>
+                        <input 
+                            type="text" 
+                            id="desktopSearchInput"
+                            oninput="handleSearch(this.value)"
+                            placeholder="Search GaN adapters, MagSafe cases, 9H glass..." 
+                            class="w-full pl-10 pr-4 py-2.5 bg-obsidian-850/90 border border-white/10 focus:border-emerald-500/60 focus:bg-obsidian-900 rounded-xl text-sm text-white placeholder-slate-500 outline-none transition"
+                        >
+                    </div>
+                </div>
+
+                <!-- Right Controls: Auth + Cart -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    
+                    <!-- Logged Out State Buttons -->
+                    <div id="authLoggedOutBtns" class="flex items-center gap-2">
+                        <button 
+                            onclick="openAuthModal('signin')" 
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold text-slate-300 hover:text-white hover:bg-white/5 border border-white/10 transition cursor-pointer"
+                        >
+                            Sign In
+                        </button>
+                        <button 
+                            onclick="openAuthModal('signup')" 
+                            class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-500/15 text-emerald-400 hover:bg-emerald-500 hover:text-obsidian-950 border border-emerald-500/30 transition cursor-pointer"
+                        >
+                            Sign Up
+                        </button>
+                    </div>
+
+                    <!-- Logged In User Menu -->
+                    <div id="authLoggedInMenu" class="hidden relative">
+                        <button 
+                            onclick="toggleUserDropdown()" 
+                            class="flex items-center gap-2.5 bg-obsidian-850 hover:bg-obsidian-800 border border-white/10 px-3 py-1.5 rounded-xl transition cursor-pointer"
+                        >
+                            <div id="userAvatarInitials" class="w-7 h-7 rounded-lg bg-gradient-to-br from-emerald-400 to-cyan-500 text-obsidian-950 font-extrabold text-xs flex items-center justify-center">
+                                JD
+                            </div>
+                            <div class="hidden sm:block text-left">
+                                <span id="headerUserName" class="text-xs font-bold text-white block leading-tight">Customer</span>
+                                <span class="text-[10px] text-emerald-400 block">Member</span>
+                            </div>
+                            <i class="ph-bold ph-caret-down text-xs text-slate-400"></i>
+                        </button>
+
+                        <!-- Account Dropdown -->
+                        <div id="userDropdown" class="hidden absolute right-0 mt-2 w-56 rounded-2xl bg-obsidian-900 border border-white/10 shadow-2xl py-2 z-50">
+                            <div class="px-4 py-2.5 border-b border-white/10">
+                                <p id="dropdownUserName" class="text-sm font-bold text-white truncate">Customer Name</p>
+                                <p id="dropdownUserEmail" class="text-xs text-slate-400 truncate">customer@example.com</p>
+                            </div>
+                            <button onclick="openAccountModal('orders')" class="w-full px-4 py-2.5 text-left text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-emerald-400 flex items-center gap-2.5 transition cursor-pointer">
+                                <i class="ph-bold ph-package text-base text-emerald-400"></i> My Orders & Receipts
+                            </button>
+                            <button onclick="openAccountModal('profile')" class="w-full px-4 py-2.5 text-left text-xs font-semibold text-slate-300 hover:bg-white/5 hover:text-emerald-400 flex items-center gap-2.5 transition cursor-pointer">
+                                <i class="ph-bold ph-user-circle text-base text-cyan-400"></i> Saved Profile Details
+                            </button>
+                            <div class="border-t border-white/10 mt-1 pt-1">
+                                <button onclick="logoutUser()" class="w-full px-4 py-2.5 text-left text-xs font-semibold text-rose-400 hover:bg-rose-500/10 flex items-center gap-2.5 transition cursor-pointer">
+                                    <i class="ph-bold ph-sign-out text-base"></i> Sign Out
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cart Button -->
+                    <button 
+                        onclick="toggleCart(true)" 
+                        class="relative flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 px-4 py-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition shadow-lg shadow-emerald-500/20 cursor-pointer"
+                        aria-label="Open shopping bag"
+                    >
+                        <i class="ph-bold ph-bag text-lg"></i>
+                        <span class="hidden sm:inline">Bag</span>
+                        <span id="cartBadge" class="bg-obsidian-950 text-emerald-400 text-xs font-extrabold px-2 py-0.5 rounded-full">0</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Search Bar -->
+            <div class="pb-3 lg:hidden">
+                <div class="relative w-full">
+                    <i class="ph ph-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base"></i>
+                    <input 
+                        type="text" 
+                        id="mobileSearchInput"
+                        oninput="handleSearch(this.value)"
+                        placeholder="Search adapters, mobile cases, screen protectors..." 
+                        class="w-full pl-10 pr-4 py-2 bg-obsidian-850 border border-white/10 focus:border-emerald-500 rounded-xl text-sm text-white placeholder-slate-500 outline-none transition"
+                    >
+                </div>
+            </div>
+        </div>
+
+        <!-- Category Navigation Strip -->
+        <nav class="bg-obsidian-900/90 border-t border-white/5 overflow-x-auto">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div id="categoryNav" class="flex items-center gap-2 py-2.5 whitespace-nowrap">
+                    <!-- Category pills injected via JS -->
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Bento-Style Modern Hero Section -->
+    <section class="relative overflow-hidden pt-8 pb-14 sm:pt-14 sm:pb-20 border-b border-white/5">
+        <!-- Ambient Mesh Glow -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[380px] bg-emerald-500/10 blur-[130px] rounded-full pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+                
+                <!-- Primary Hero Bento Card -->
+                <div class="lg:col-span-7 bg-gradient-to-br from-obsidian-900 via-obsidian-850 to-obsidian-900 border border-white/10 rounded-3xl p-7 sm:p-10 flex flex-col justify-between relative overflow-hidden emerald-glow">
+                    <div class="absolute -right-16 -bottom-16 w-64 h-64 rounded-full bg-emerald-500/10 blur-2xl pointer-events-none"></div>
+                    
+                    <div>
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-bold tracking-wide uppercase mb-6">
+                            <i class="ph-fill ph-sparkle"></i> 18 Buttermere Close • MK42 8JU
+                        </div>
+                        <h1 class="font-display text-3xl sm:text-5xl font-bold text-white tracking-tight leading-[1.1] mb-4">
+                            Precision Power & <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400">Armor-Grade</span> Mobile Gear.
+                        </h1>
+                        <p class="text-slate-400 text-sm sm:text-base max-w-xl leading-relaxed mb-8">
+                            Upgrade your daily carry with ultra-compact GaN fast adapters, magnetic shockproof mobile cases, and 9H sapphire-clear screen protectors. Available for instant UK dispatch or local collection.
+                        </p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row items-center gap-3.5">
+                        <a href="#products-section" class="w-full sm:w-auto px-7 py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-extrabold text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-500/20">
+                            <span>Explore Catalog</span>
+                            <i class="ph-bold ph-arrow-down-right text-base"></i>
+                        </a>
+                        <button onclick="openAuthModal('signup')" class="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-white border border-white/10 font-bold text-sm transition flex items-center justify-center gap-2 cursor-pointer">
+                            <i class="ph-bold ph-user-plus text-emerald-400"></i>
+                            <span>Create Member Account</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Bento Category Matrix -->
+                <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+                    <div onclick="filterCategory('Adapters & Chargers'); document.getElementById('products-section').scrollIntoView();" class="cursor-pointer bg-obsidian-900/90 hover:bg-obsidian-850 border border-white/10 hover:border-emerald-500/40 rounded-3xl p-5 flex flex-col justify-between transition group">
+                        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-500/20 text-emerald-400 flex items-center justify-center group-hover:scale-110 transition">
+                            <i class="ph-duotone ph-plug-charging text-2xl"></i>
+                        </div>
+                        <div class="mt-6">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">20W – 65W PD</span>
+                            <h3 class="font-display font-bold text-lg text-white mt-0.5">Fast Adapters</h3>
+                            <p class="text-xs text-slate-400 mt-1">UK 3-Pin GaN & Wireless Chargers</p>
+                        </div>
+                    </div>
+
+                    <div onclick="filterCategory('Mobile Cases'); document.getElementById('products-section').scrollIntoView();" class="cursor-pointer bg-obsidian-900/90 hover:bg-obsidian-850 border border-white/10 hover:border-cyan-500/40 rounded-3xl p-5 flex flex-col justify-between transition group">
+                        <div class="w-12 h-12 rounded-2xl bg-cyan-500/15 border border-cyan-500/20 text-cyan-400 flex items-center justify-center group-hover:scale-110 transition">
+                            <i class="ph-duotone ph-device-mobile text-2xl"></i>
+                        </div>
+                        <div class="mt-6">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-400">Drop Tested</span>
+                            <h3 class="font-display font-bold text-lg text-white mt-0.5">Mobile Cases</h3>
+                            <p class="text-xs text-slate-400 mt-1">MagSafe Clear, Silicone & Armor</p>
+                        </div>
+                    </div>
+
+                    <div onclick="filterCategory('Screen Protectors'); document.getElementById('products-section').scrollIntoView();" class="cursor-pointer bg-obsidian-900/90 hover:bg-obsidian-850 border border-white/10 hover:border-teal-500/40 rounded-3xl p-5 flex flex-col justify-between transition group">
+                        <div class="w-12 h-12 rounded-2xl bg-teal-500/15 border border-teal-500/20 text-teal-400 flex items-center justify-center group-hover:scale-110 transition">
+                            <i class="ph-duotone ph-shield-check text-2xl"></i>
+                        </div>
+                        <div class="mt-6">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-teal-400">9H Hardness</span>
+                            <h3 class="font-display font-bold text-lg text-white mt-0.5">Screen Guards</h3>
+                            <p class="text-xs text-slate-400 mt-1">Tempered Glass, Anti-Spy & Lens</p>
+                        </div>
+                    </div>
+
+                    <div onclick="filterCategory('Cables & Audio'); document.getElementById('products-section').scrollIntoView();" class="cursor-pointer bg-obsidian-900/90 hover:bg-obsidian-850 border border-white/10 hover:border-purple-500/40 rounded-3xl p-5 flex flex-col justify-between transition group">
+                        <div class="w-12 h-12 rounded-2xl bg-purple-500/15 border border-purple-500/20 text-purple-400 flex items-center justify-center group-hover:scale-110 transition">
+                            <i class="ph-duotone ph-usb text-2xl"></i>
+                        </div>
+                        <div class="mt-6">
+                            <span class="text-[11px] font-bold uppercase tracking-wider text-purple-400">100W Braided</span>
+                            <h3 class="font-display font-bold text-lg text-white mt-0.5">Cables & Tech</h3>
+                            <p class="text-xs text-slate-400 mt-1">USB-C, Lightning & Fast Leads</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Product Catalog Section -->
+    <main id="products-section" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        
+        <!-- Filter & Device Compatibility Bar -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+            <div>
+                <div class="flex items-center gap-2 text-emerald-400 text-xs font-bold uppercase tracking-widest mb-1.5">
+                    <i class="ph-fill ph-storefront"></i> Kalthi Store Inventory
+                </div>
+                <h2 id="catalogHeading" class="font-display text-2xl sm:text-4xl font-bold text-white tracking-tight">All Mobile Accessories</h2>
+                <p id="productCountText" class="text-sm text-slate-400 mt-1">Showing all products ready for dispatch or MK42 8JU collection</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+                <!-- Device Compatibility Quick Filter -->
+                <div class="flex items-center gap-2 bg-obsidian-900 border border-white/10 rounded-xl px-3 py-2">
+                    <i class="ph ph-device-mobile-camera text-emerald-400 text-base"></i>
+                    <select id="deviceFilter" onchange="handleDeviceFilter(this.value)" class="bg-transparent text-xs sm:text-sm font-semibold text-slate-200 outline-none cursor-pointer">
+                        <option value="All" class="bg-obsidian-900">All Devices</option>
+                        <option value="iPhone" class="bg-obsidian-900">iPhone 16 / 15 / 14</option>
+                        <option value="Samsung" class="bg-obsidian-900">Samsung Galaxy S25 / S24</option>
+                        <option value="Universal" class="bg-obsidian-900">Universal USB-C</option>
+                    </select>
+                </div>
+
+                <!-- Sort Selector -->
+                <div class="flex items-center gap-2 bg-obsidian-900 border border-white/10 rounded-xl px-3 py-2">
+                    <i class="ph ph-arrows-down-up text-emerald-400 text-base"></i>
+                    <select id="sortSelect" onchange="handleSort(this.value)" class="bg-transparent text-xs sm:text-sm font-semibold text-slate-200 outline-none cursor-pointer">
+                        <option value="featured" class="bg-obsidian-900">Sort: Featured</option>
+                        <option value="price-low" class="bg-obsidian-900">Price: Low to High</option>
+                        <option value="price-high" class="bg-obsidian-900">Price: High to Low</option>
+                        <option value="rating" class="bg-obsidian-900">Top Rated</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Product cards injected via JS -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="hidden text-center py-20 bg-obsidian-900/60 rounded-3xl border border-white/10">
+            <div class="w-16 h-16 rounded-2xl bg-white/5 text-slate-400 flex items-center justify-center mx-auto mb-4">
+                <i class="ph ph-magnifying-glass text-3xl"></i>
+            </div>
+            <h3 class="font-display text-xl font-bold text-white mb-1">No matching accessories found</h3>
+            <p class="text-sm text-slate-400 mb-6">Try clearing your search filter or switching device compatibility.</p>
+            <button onclick="resetFilters()" class="px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 text-sm font-extrabold transition cursor-pointer">
+                Reset All Filters
+            </button>
+        </div>
+    </main>
+
+    <!-- Store Location & Direct Contact Card -->
+    <section id="store-location" class="py-16 border-t border-white/5 bg-obsidian-900/40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-obsidian-900 to-obsidian-850 border border-white/10 rounded-3xl p-7 sm:p-12 relative overflow-hidden">
+                <div class="absolute top-0 right-0 w-80 h-80 bg-emerald-500/10 blur-[100px] pointer-events-none"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center relative z-10">
+                    <div class="lg:col-span-7">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold uppercase tracking-wider mb-4">
+                            <i class="ph-fill ph-map-pin"></i> Local Flagship Hub
+                        </span>
+                        <h2 class="font-display text-2xl sm:text-4xl font-bold text-white mb-3">Visit Kalthi Store in Bedford</h2>
+                        <p class="text-slate-400 text-sm sm:text-base mb-7 max-w-xl leading-relaxed">
+                            Order online for free Click & Collect or call us directly for complimentary screen protector installation and fast charger compatibility advice.
+                        </p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <div class="bg-obsidian-950/70 border border-white/10 rounded-2xl p-4 flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+                                    <i class="ph-fill ph-navigation-arrow text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-white">Store Address</h4>
+                                    <p class="text-slate-300 text-sm mt-1">18 Buttermere Close<br>Bedford, MK42 8JU<br>United Kingdom</p>
+                                </div>
+                            </div>
+
+                            <div class="bg-obsidian-950/70 border border-white/10 rounded-2xl p-4 flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center shrink-0">
+                                    <i class="ph-fill ph-phone-call text-xl"></i>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-white">Direct Phone Line</h4>
+                                    <a href="tel:07440507262" class="text-emerald-400 hover:text-emerald-300 font-bold text-base block mt-1 transition">07440507262</a>
+                                    <p class="text-slate-400 text-xs mt-1">Mon–Sat: 9:30 AM – 7:00 PM<br>Sun: 10:30 AM – 4:30 PM</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5">
+                        <div class="bg-obsidian-950 border border-white/10 rounded-2xl p-6 text-center">
+                            <div class="w-14 h-14 rounded-2xl bg-emerald-500 text-obsidian-950 flex items-center justify-center mx-auto mb-4 shadow-lg shadow-emerald-500/20">
+                                <i class="ph-bold ph-map-pin-line text-3xl"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-xl text-white">18 Buttermere Close</h3>
+                            <p class="text-emerald-400 font-bold text-sm tracking-wide mt-1 mb-5">POSTCODE: MK42 8JU</p>
+                            <div class="flex flex-col sm:flex-row gap-2.5 justify-center">
+                                <a href="https://maps.google.com/?q=18+Buttermere+Close,+MK42+8JU" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
+                                    <i class="ph-bold ph-map-trifold"></i> Google Maps
+                                </a>
+                                <button onclick="copyStoreAddress()" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-white font-bold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 cursor-pointer">
+                                    <i class="ph-bold ph-copy"></i> Copy Address
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-obsidian-950 border-t border-white/10 pt-12 pb-8 text-slate-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/5">
+                <div>
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <div class="w-9 h-9 rounded-xl bg-emerald-500 flex items-center justify-center text-obsidian-950">
+                            <i class="ph-bold ph-lightning text-xl"></i>
+                        </div>
+                        <span class="font-display text-xl font-bold text-white">KALTHI<span class="text-emerald-400">.STORE</span></span>
+                    </div>
+                    <p class="text-xs leading-relaxed text-slate-400">
+                        Premium UK mobile accessories, high-speed GaN charging adapters, shockproof cases, and 9H tempered glass screen protectors.
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-xs uppercase tracking-widest mb-4">Categories</h4>
+                    <ul class="space-y-2.5 text-xs">
+                        <li><button onclick="filterCategory('Adapters & Chargers'); document.getElementById('products-section').scrollIntoView();" class="hover:text-emerald-400 transition cursor-pointer">Adapters & Fast Chargers</button></li>
+                        <li><button onclick="filterCategory('Mobile Cases'); document.getElementById('products-section').scrollIntoView();" class="hover:text-emerald-400 transition cursor-pointer">Mobile Cases & Covers</button></li>
+                        <li><button onclick="filterCategory('Screen Protectors'); document.getElementById('products-section').scrollIntoView();" class="hover:text-emerald-400 transition cursor-pointer">Tempered Glass Protectors</button></li>
+                        <li><button onclick="filterCategory('Cables & Audio'); document.getElementById('products-section').scrollIntoView();" class="hover:text-emerald-400 transition cursor-pointer">Braided Cables & Audio</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-xs uppercase tracking-widest mb-4">Member Account</h4>
+                    <ul class="space-y-2.5 text-xs">
+                        <li><button onclick="openAuthModal('signin')" class="hover:text-emerald-400 transition cursor-pointer">Member Sign In</button></li>
+                        <li><button onclick="openAuthModal('signup')" class="hover:text-emerald-400 transition cursor-pointer">Create New Account</button></li>
+                        <li><button onclick="openAccountModal('orders')" class="hover:text-emerald-400 transition cursor-pointer">Track My Orders</button></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-xs uppercase tracking-widest mb-4">Store Details</h4>
+                    <ul class="space-y-2.5 text-xs">
+                        <li class="flex items-start gap-2">
+                            <i class="ph-fill ph-map-pin text-emerald-400 text-base shrink-0"></i>
+                            <span>18 Buttermere Close, MK42 8JU</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="ph-fill ph-phone text-emerald-400 text-base shrink-0"></i>
+                            <a href="tel:07440507262" class="hover:text-white font-semibold transition">07440507262</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <p>&copy; 2026 Kalthi Store • 18 Buttermere Close, MK42 8JU. All rights reserved.</p>
+                <span class="px-3 py-1 rounded-full bg-white/5 border border-white/10 text-slate-400">GBP (£) • UKCA Certified</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- SLIDE-OVER SHOPPING BAG DRAWER                                        -->
+    <!-- ===================================================================== -->
+    <div id="cartOverlay" onclick="toggleCart(false)" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+    <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-obsidian-900 border-l border-white/10 z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <!-- Drawer Header -->
+        <div class="px-6 py-5 border-b border-white/10 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <i class="ph-bold ph-bag text-xl text-emerald-400"></i>
+                <h3 class="font-display text-lg font-bold text-white">Your Shopping Bag</h3>
+            </div>
+            <button onclick="toggleCart(false)" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/5 transition cursor-pointer">
+                <i class="ph-bold ph-x text-lg"></i>
+            </button>
+        </div>
+
+        <!-- Free Shipping Progress -->
+        <div class="bg-emerald-500/10 px-6 py-3.5 border-b border-emerald-500/15">
+            <p id="freeShippingMsg" class="text-xs font-medium text-emerald-300 mb-2">Add £25.00 more for FREE UK Delivery!</p>
+            <div class="w-full h-1.5 bg-obsidian-950 rounded-full overflow-hidden">
+                <div id="freeShippingBar" class="h-full bg-emerald-400 transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <!-- Bag Items Container -->
+        <div id="cartItemsContainer" class="flex-1 overflow-y-auto p-6 space-y-3.5">
+            <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Bag Footer -->
+        <div id="cartFooter" class="p-6 border-t border-white/10 bg-obsidian-950 hidden">
+            <div class="space-y-2 mb-4 text-sm">
+                <div class="flex justify-between text-slate-400">
+                    <span>Subtotal</span>
+                    <span id="cartSubtotal" class="font-semibold text-white">£0.00</span>
+                </div>
+                <div class="flex justify-between text-slate-400">
+                    <span>Estimated Delivery</span>
+                    <span id="cartDelivery" class="font-semibold text-emerald-400">Free</span>
+                </div>
+                <div class="flex justify-between text-base font-extrabold text-white pt-2.5 border-t border-white/10">
+                    <span>Total (GBP)</span>
+                    <span id="cartTotal" class="text-emerald-400">£0.00</span>
+                </div>
+            </div>
+            <button onclick="initiateCheckout()" class="w-full py-3.5 px-6 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition flex items-center justify-center gap-2 cursor-pointer">
+                <span>Proceed to Checkout</span>
+                <i class="ph-bold ph-arrow-right"></i>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ===================================================================== -->
+    <!-- SIGN IN / SIGN UP AUTHENTICATION MODAL                                -->
+    <!-- ===================================================================== -->
+    <div id="authModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-obsidian-900 border border-white/15 rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl relative my-8 emerald-glow">
+            <button onclick="closeAuthModal()" class="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/5 transition cursor-pointer">
+                <i class="ph-bold ph-x text-lg"></i>
+            </button>
+
+            <!-- Brand Header -->
+            <div class="flex items-center gap-2.5 mb-5">
+                <div class="w-10 h-10 rounded-xl bg-emerald-500 text-obsidian-950 flex items-center justify-center font-bold">
+                    <i class="ph-bold ph-lightning text-xl"></i>
+                </div>
+                <div>
+                    <h3 class="font-display text-xl font-bold text-white">Kalthi Store Account</h3>
+                    <p class="text-xs text-slate-400">Faster checkout, order tracking & member perks</p>
+                </div>
+            </div>
+
+            <!-- Sign In / Sign Up Tabs -->
+            <div class="grid grid-cols-2 gap-1.5 bg-obsidian-950 p-1.5 rounded-xl border border-white/10 mb-6">
+                <button id="tabSignInBtn" onclick="switchAuthTab('signin')" class="py-2 rounded-lg text-xs font-bold transition cursor-pointer bg-emerald-500 text-obsidian-950">
+                    Sign In
+                </button>
+                <button id="tabSignUpBtn" onclick="switchAuthTab('signup')" class="py-2 rounded-lg text-xs font-bold transition cursor-pointer text-slate-400 hover:text-white">
+                    Create Account
+                </button>
+            </div>
+
+            <!-- SIGN IN FORM -->
+            <form id="signInForm" onsubmit="handleSignIn(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Email Address *</label>
+                    <input type="email" id="signInEmail" required placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 focus:border-emerald-500 text-sm text-white outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1.5">Password *</label>
+                    <input type="password" id="signInPassword" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 focus:border-emerald-500 text-sm text-white outline-none">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-extrabold text-sm transition cursor-pointer shadow-lg shadow-emerald-500/20">
+                    Sign In to Account
+                </button>
+                <div class="pt-2 border-t border-white/10 text-center">
+                    <button type="button" onclick="loginDemoAccount()" class="text-xs font-semibold text-emerald-400 hover:text-emerald-300 transition cursor-pointer">
+                        ⚡ Instant 1-Click Demo Member Login
+                    </button>
+                </div>
+            </form>
+
+            <!-- SIGN UP FORM -->
+            <form id="signUpForm" onsubmit="handleSignUp(event)" class="space-y-3.5 hidden">
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Full Name *</label>
+                    <input type="text" id="signUpName" required placeholder="e.g. Jordan Smith" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 focus:border-emerald-500 text-sm text-white outline-none">
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Email Address *</label>
+                        <input type="email" id="signUpEmail" required placeholder="jordan@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 focus:border-emerald-500 text-sm text-white outline-none">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Phone Number *</label>
+                        <input type="tel" id="signUpPhone" required placeholder="07440 123456" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 focus:border-emerald-500 text-sm text-white outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Create Password *</label>
+                    <input type="password" id="signUpPassword" required minlength="6" placeholder="Min. 6 characters" class="w-full px-4 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 focus:border-emerald-500 text-sm text-white outline-none">
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-extrabold text-sm transition cursor-pointer shadow-lg shadow-emerald-500/20 mt-2">
+                    Create Kalthi Store Account
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- CHECKOUT MODAL (WITH CREATE ACCOUNT PROMPT FOR GUESTS)                -->
+    <!-- ===================================================================== -->
+    <div id="checkoutModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-obsidian-900 border border-white/15 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative my-8 emerald-glow">
+            <button onclick="closeCheckoutModal()" class="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/5 transition cursor-pointer">
+                <i class="ph-bold ph-x text-lg"></i>
+            </button>
+
+            <!-- STEP 1: GUEST ACCOUNT PROMPT (Shown when checking out while logged out) -->
+            <div id="checkoutAccountPromptView" class="hidden">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 text-emerald-400 text-xs font-bold uppercase tracking-wider mb-3">
+                    <i class="ph-fill ph-shield-star"></i> Member Checkout
+                </div>
+                <h3 class="font-display text-2xl font-bold text-white mb-1.5">Create an Account Before Checkout?</h3>
+                <p class="text-xs sm:text-sm text-slate-400 mb-6">
+                    Save your order history, track deliveries, and unlock instant 1-tap reorders at <strong class="text-white">Kalthi Store</strong>.
+                </p>
+
+                <!-- Quick Account Creation Form inside Checkout -->
+                <form onsubmit="handleCheckoutQuickSignUp(event)" class="bg-obsidian-950 border border-white/10 rounded-2xl p-4 sm:p-5 space-y-3.5 mb-4">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Quick Account Setup</span>
+                        <button type="button" onclick="closeCheckoutModal(); openAuthModal('signin');" class="text-xs font-semibold text-cyan-400 hover:underline cursor-pointer">
+                            Already have an account? Sign In
+                        </button>
+                    </div>
+
+                    <div>
+                        <input type="text" id="chkCreateName" required placeholder="Full Name *" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-white/10 focus:border-emerald-500 text-sm text-white outline-none">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <input type="email" id="chkCreateEmail" required placeholder="Email Address *" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-white/10 focus:border-emerald-500 text-sm text-white outline-none">
+                        <input type="tel" id="chkCreatePhone" required placeholder="Phone Number *" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-white/10 focus:border-emerald-500 text-sm text-white outline-none">
+                    </div>
+                    <div>
+                        <input type="password" id="chkCreatePassword" required minlength="6" placeholder="Create Password (min 6 chars) *" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-900 border border-white/10 focus:border-emerald-500 text-sm text-white outline-none">
+                    </div>
+
+                    <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-extrabold text-sm transition cursor-pointer shadow-lg shadow-emerald-500/20">
+                        Create Account & Continue to Checkout
+                    </button>
+                </form>
+
+                <!-- Guest Bypass Option -->
+                <div class="text-center">
+                    <button type="button" onclick="proceedAsGuest()" class="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-slate-300 hover:text-white text-xs font-bold transition cursor-pointer">
+                        Continue as Guest Without Account
+                    </button>
+                </div>
+            </div>
+
+            <!-- STEP 2: CHECKOUT DETAILS FORM -->
+            <div id="checkoutFormView" class="hidden">
+                <div class="flex items-center justify-between mb-1">
+                    <h3 class="font-display text-xl font-bold text-white">Complete Your Order</h3>
+                    <span id="checkoutAccountBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                        Guest Checkout
+                    </span>
+                </div>
+                <p class="text-xs text-slate-400 mb-5">Kalthi Store • 18 Buttermere Close, MK42 8JU • 07440507262</p>
+
+                <form onsubmit="submitOrder(event)" class="space-y-4">
+                    <!-- Fulfillment Toggle -->
+                    <div>
+                        <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Fulfillment Method</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="fulfillment" value="pickup" checked onchange="toggleFulfillmentFields(this.value)" class="peer sr-only">
+                                <div class="p-3 rounded-xl border border-white/10 bg-obsidian-950 peer-checked:border-emerald-500 peer-checked:bg-emerald-500/10 transition text-center">
+                                    <i class="ph-fill ph-storefront text-xl text-emerald-400 mb-1"></i>
+                                    <div class="text-xs font-bold text-white">Click & Collect</div>
+                                    <div class="text-[11px] text-slate-400">Free at MK42 8JU</div>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="fulfillment" value="delivery" onchange="toggleFulfillmentFields(this.value)" class="peer sr-only">
+                                <div class="p-3 rounded-xl border border-white/10 bg-obsidian-950 peer-checked:border-emerald-500 peer-checked:bg-emerald-500/10 transition text-center">
+                                    <i class="ph-fill ph-truck text-xl text-cyan-400 mb-1"></i>
+                                    <div class="text-xs font-bold text-white">UK Tracked Delivery</div>
+                                    <div class="text-[11px] text-slate-400">Free over £25</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Full Name *</label>
+                            <input type="text" id="orderCustomerName" required placeholder="Full Name" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 focus:border-emerald-500 text-sm text-white outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Phone Number *</label>
+                            <input type="tel" id="orderCustomerPhone" required placeholder="07440 123456" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 focus:border-emerald-500 text-sm text-white outline-none">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">Email for Receipt *</label>
+                        <input type="email" id="orderCustomerEmail" required placeholder="you@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 focus:border-emerald-500 text-sm text-white outline-none">
+                    </div>
+
+                    <div id="deliveryAddressGroup" class="hidden">
+                        <label class="block text-xs font-semibold text-slate-300 mb-1">UK Delivery Address & Postcode *</label>
+                        <input type="text" id="deliveryAddressInput" placeholder="House No, Street, Town, Postcode" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian-950 border border-white/10 focus:border-emerald-500 text-sm text-white outline-none">
+                    </div>
+
+                    <div id="pickupNotice" class="bg-obsidian-950 border border-white/10 rounded-xl p-3 text-xs text-slate-300 flex items-start gap-2.5">
+                        <i class="ph-fill ph-clock text-emerald-400 text-base shrink-0 mt-0.5"></i>
+                        <span>Ready in 30 mins at <strong class="text-white">18 Buttermere Close, MK42 8JU</strong>. Pay on collection or contactless.</span>
+                    </div>
+
+                    <!-- Optional inline account creation checkbox for guests who skipped step 1 -->
+                    <div id="inlineGuestSaveAccountBox" class="hidden bg-emerald-500/10 border border-emerald-500/25 rounded-xl p-3.5">
+                        <label class="flex items-center gap-2.5 cursor-pointer">
+                            <input type="checkbox" id="saveGuestAccountCheckbox" onchange="toggleInlineGuestPassword(this.checked)" class="w-4 h-4 accent-emerald-500 rounded">
+                            <span class="text-xs font-bold text-emerald-300">Save my details & create a free Kalthi Store account</span>
+                        </label>
+                        <div id="inlineGuestPasswordWrap" class="hidden mt-2.5">
+                            <input type="password" id="inlineGuestPassword" minlength="6" placeholder="Choose a password (min 6 characters)" class="w-full px-3 py-2 rounded-lg bg-obsidian-950 border border-white/15 text-xs text-white outline-none">
+                        </div>
+                    </div>
+
+                    <div class="bg-obsidian-950 border border-emerald-500/30 rounded-2xl p-4 flex items-center justify-between">
+                        <div>
+                            <span class="text-xs text-slate-400 block">Total Amount</span>
+                            <span id="modalOrderTotal" class="font-display text-2xl font-bold text-emerald-400">£0.00</span>
+                        </div>
+                        <span class="text-xs bg-white/5 border border-white/10 px-3 py-1.5 rounded-lg text-slate-300">Pay on Pickup / Card</span>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-extrabold text-sm shadow-lg shadow-emerald-500/20 transition cursor-pointer">
+                        Place Order Now
+                    </button>
+                </form>
+            </div>
+
+            <!-- STEP 3: ORDER CONFIRMATION RECEIPT -->
+            <div id="checkoutSuccessView" class="hidden text-center py-4">
+                <div class="w-16 h-16 rounded-2xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto mb-4">
+                    <i class="ph-bold ph-check text-3xl"></i>
+                </div>
+                <h3 class="font-display text-2xl font-bold text-white mb-1">Order Confirmed!</h3>
+                <p class="text-xs sm:text-sm text-slate-400 mb-5">
+                    Reference <span id="orderRefNumber" class="font-bold text-emerald-400">#KS-9482</span> • Thank you for shopping with Kalthi Store.
+                </p>
+                <div class="bg-obsidian-950 border border-white/10 rounded-2xl p-4 text-left text-xs text-slate-300 space-y-2 mb-6">
+                    <p><strong class="text-white">Pickup / Dispatch Hub:</strong> 18 Buttermere Close, MK42 8JU</p>
+                    <p><strong class="text-white">Store Direct Line:</strong> <a href="tel:07440507262" class="text-emerald-400 font-bold">07440507262</a></p>
+                    <p id="receiptAccountStatus" class="text-emerald-400 font-semibold pt-1 border-t border-white/10"></p>
+                </div>
+                <button onclick="closeCheckoutModal()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-obsidian-950 font-extrabold text-sm transition cursor-pointer">
+                    Back to Store
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- USER ACCOUNT & ORDER HISTORY MODAL                                    -->
+    <!-- ===================================================================== -->
+    <div id="accountModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-obsidian-900 border border-white/15 rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative my-8">
+            <button onclick="closeAccountModal()" class="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/5 transition cursor-pointer">
+                <i class="ph-bold ph-x text-lg"></i>
+            </button>
+
+            <h3 class="font-display text-xl font-bold text-white mb-1">My Kalthi Account</h3>
+            <p id="accountModalSubtitle" class="text-xs text-slate-400 mb-5">Manage your saved details and view past orders</p>
+
+            <div class="grid grid-cols-2 gap-2 bg-obsidian-950 p-1.5 rounded-xl border border-white/10 mb-5">
+                <button id="accTabOrders" onclick="switchAccountTab('orders')" class="py-2 rounded-lg text-xs font-bold bg-emerald-500 text-obsidian-950 cursor-pointer">
+                    Order History
+                </button>
+                <button id="accTabProfile" onclick="switchAccountTab('profile')" class="py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white cursor-pointer">
+                    Profile Details
+                </button>
+            </div>
+
+            <!-- Orders List -->
+            <div id="accountOrdersPanel" class="space-y-3 max-h-80 overflow-y-auto pr-1">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Profile Details -->
+            <div id="accountProfilePanel" class="hidden space-y-3 bg-obsidian-950 border border-white/10 rounded-2xl p-4 text-xs">
+                <div class="flex justify-between py-2 border-b border-white/5">
+                    <span class="text-slate-400">Full Name</span>
+                    <span id="profName" class="font-bold text-white">-</span>
+                </div>
+                <div class="flex justify-between py-2 border-b border-white/5">
+                    <span class="text-slate-400">Email Address</span>
+                    <span id="profEmail" class="font-bold text-white">-</span>
+                </div>
+                <div class="flex justify-between py-2">
+                    <span class="text-slate-400">Phone Number</span>
+                    <span id="profPhone" class="font-bold text-emerald-400">-</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Toast Notification -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-obsidian-900 text-white px-5 py-3 rounded-2xl shadow-2xl border border-emerald-500/40 flex items-center gap-2.5 text-xs sm:text-sm font-semibold opacity-0 pointer-events-none transition-all duration-300 translate-y-3">
+        <i class="ph-fill ph-check-circle text-emerald-400 text-lg"></i>
+        <span id="toastMessage">Notification</span>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+    <!-- ===================================================================== -->
+    <script>
+        // Kalthi Store Product Inventory
+        const products = [
+            {
+                id: 1,
+                name: "20W USB-C Fast Charger Adapter (UK Plug)",
+                category: "Adapters & Chargers",
+                device: "iPhone",
+                price: 12.99,
+                image: "data:image/webp;base64,UklGRvgDAABXRUJQVlA4IOwDAACQKQCdASrhAOEAPpVInkulpCMhpFRJ0LASiWlu5VAA92moWK/WKOJeJNd1CEkzMzMzMzMzMzMzLhVSuaUKNJOSkP5mZeIpuoUvjRsxywOgjU95sxtHx7buxJwr0Fk0otXpks/uAFOU2amzy8bxoiIh3PwOLwOaxAVAX8ifBgOG+sXjKDKUOGZfjFnYE9+eW9Rhc6mXCTRsxws/EK7l9gUy+fj81QdU2x3+wOsu6OZAEJeSxP30zJhF5BFza18MpI5Jie125zfWoKfuTBXkq54fNzHTBysxXY5oq3ggfdiWvLiQCnncNN91u15Ubvs+XrW8R900eZ0eN+sfx9ALNocOq+O7PHGt/iwDyC1BYDCn4RCTSwwHFCJu+maEg7ws5eyzqGfeQFYZ13eSm1mj7TuUf0gr3saJ8+sbF/HfZTGgoZmZmCa3Kk7UXVu7u7u7u7u7u7uwAAD++E0ABEBH/DgjX9aNCJxS3NZ25qVlQdZ6meY4TFF9vNcWY1vL+D8tV4g4Z1Ho8yaG5XPba2NYbpl5Fk/69XBMG8/zXoNtTFbSOMVwzFsTBTebuglrGTZPQGmAZWftdtIsjyPFEz3LGDlriYK0h4faiUjZB6FYzFs1MKgilWeHgeHCn27c6+Ov4fG8UgZyCcSdNT1EWBSfI2C4faa09LWldUnUwvZFUq3jeGBOr7BHl27cvqiC3cZgHo4fmLIOwDKcnbAuEr+Ubt5sH61ErIHWa2+4cBTKwxTJuzwFSXZeiYPTiWUeN3uNJfXfJUZgXk37EJqFge4aLtoC06bzk3Utc678mcf75L3xIplo78S6ifcm2ZxfyfUc96/LjzzWpB1TQGHOliJrE7yNClt/fMqUxSbqez9UABeEqhcYO8fM1kIjMjkCMakknrbk+OZYtlduzcqMg8fOqfa+0tJDXeca62/ecvHurdVG0zRObAHxGyTdoqRiHOuCeO2TP4pOlId+edezho22dlJY/O2ISZBKx/oRRM5fPDNBKOXReHG8ZJiaeATUFmH3BAgy09M/w0h/boOjNoFnx8u1mlqqMIgMpLA+hS1EjuHRcFIe4R4BVb0mY37mS4T2GjYS/IdHjV+heDYRhFFrDFRJmgQoQaNpyAoneJlIis6UDxUocQN4V+webuJ/ObOCS5knljNQ2QykP4L6QJ9WG0HhIbvuxMAG1PRgJAgsMjmmH21HJQxRSA4+ThZn+7JaoBGYLB65SAIOtf+63qx1C4vTd5ap88mO/8HTiIgRBy1iUjXAkBzvOaSRd452gcg4PeGM61szHRjw6HNxLYTVDQig7iWJRj1gUZTrTzMNSV0wSZUkAftKMZsOcAAAAA==",
+                rating: 4.9,
+                reviews: 158,
+                badge: "Best Seller",
+                icon: "ph-plug-charging",
+                accent: "text-emerald-400",
+                description: "UK 3-pin PD 3.0 fast wall adapter engineered for iPhone 16/15/14, iPad & AirPods."
+            },
+            {
+                id: 2,
+                name: "35W Dual USB-C GaN Compact Adapter",
+                category: "Adapters & Chargers",
+                device: "Universal",
+                price: 19.99,
+                rating: 4.8,
+                reviews: 94,
+                badge: "Dual Port",
+                icon: "ph-lightning",
+                accent: "text-cyan-400",
+                description: "Charge two devices at full speed simultaneously with smart thermal GaN protection."
+            },
+            {
+                id: 3,
+                name: "65W Super Fast GaN Wall Charger",
+                category: "Adapters & Chargers",
+                device: "Samsung",
+                price: 27.99,
+                rating: 5.0,
+                reviews: 72,
+                badge: "65W PPS",
+                icon: "ph-battery-charging",
+                accent: "text-emerald-400",
+                description: "Supports Samsung Super Fast Charging 2.0 (45W/65W PPS), phones, tablets & laptops."
+            },
+            {
+                id: 4,
+                name: "15W Magnetic Wireless Charging Pad",
+                category: "Adapters & Chargers",
+                device: "iPhone",
+                price: 16.99,
+                rating: 4.7,
+                reviews: 89,
+                badge: "MagSafe",
+                icon: "ph-broadcast",
+                accent: "text-teal-400",
+                description: "CNC-machined aluminum wireless charger with strong magnetic snap alignment."
+            },
+            {
+                id: 5,
+                name: "MagSafe Crystal Clear Shockproof Case",
+                category: "Mobile Cases",
+                device: "iPhone",
+                price: 11.99,
+                rating: 4.9,
+                reviews: 231,
+                badge: "Anti-Yellow",
+                icon: "ph-device-mobile",
+                accent: "text-cyan-400",
+                description: "N52 magnetic ring with air-cushion corners rated for 10ft military drop protection."
+            },
+            {
+                id: 6,
+                name: "Soft-Touch Matte Liquid Silicone Case",
+                category: "Mobile Cases",
+                device: "Samsung",
+                price: 9.99,
+                rating: 4.8,
+                reviews: 184,
+                badge: "Velvet Grip",
+                icon: "ph-device-mobile-camera",
+                accent: "text-emerald-400",
+                description: "Microfiber-lined interior with raised camera bezel and fingerprint-resistant matte finish."
+            },
+            {
+                id: 7,
+                name: "Carbon Rugged Armor Kickstand Case",
+                category: "Mobile Cases",
+                device: "Samsung",
+                price: 14.99,
+                rating: 4.9,
+                reviews: 112,
+                badge: "Heavy Duty",
+                icon: "ph-shield",
+                accent: "text-amber-400",
+                description: "Dual-layer shock-absorbing TPU shell with built-in alloy kickstand."
+            },
+            {
+                id: 8,
+                name: "9H Tempered Glass Screen Protector (2-Pack)",
+                category: "Screen Protectors",
+                device: "iPhone",
+                price: 7.99,
+                rating: 4.9,
+                reviews: 340,
+                badge: "2-Pack",
+                icon: "ph-shield-check",
+                accent: "text-emerald-400",
+                description: "Ultra-clear 0.33mm 9H glass with oleophobic coating & easy auto-alignment tray."
+            },
+            {
+                id: 9,
+                name: "Privacy Anti-Spy Tempered Glass Guard",
+                category: "Screen Protectors",
+                device: "iPhone",
+                price: 9.99,
+                rating: 4.8,
+                reviews: 149,
+                badge: "28° Privacy",
+                icon: "ph-eye-slash",
+                accent: "text-purple-400",
+                description: "Blocks side-angle viewing in public while keeping front display crystal sharp."
+            },
+            {
+                id: 10,
+                name: "Sapphire Alloy Camera Lens Protector",
+                category: "Screen Protectors",
+                device: "Samsung",
+                price: 6.99,
+                rating: 4.7,
+                reviews: 82,
+                badge: "HD Optics",
+                icon: "ph-aperture",
+                accent: "text-cyan-400",
+                description: "Scratch-proof tempered lens rings with night-flash anti-reflection seal."
+            },
+            {
+                id: 11,
+                name: "100W Braided USB-C to USB-C Fast Cable (2m)",
+                category: "Cables & Audio",
+                device: "Universal",
+                price: 9.49,
+                rating: 4.9,
+                reviews: 127,
+                badge: "100W E-Mark",
+                icon: "ph-usb",
+                accent: "text-emerald-400",
+                description: "Kevlar-reinforced nylon braid tested for 25,000+ bends with rapid PD delivery."
+            },
+            {
+                id: 12,
+                name: "2m Braided USB-C to Lightning Fast Lead",
+                category: "Cables & Audio",
+                device: "iPhone",
+                price: 8.99,
+                rating: 4.8,
+                reviews: 205,
+                badge: "Extra Long",
+                icon: "ph-plug",
+                accent: "text-teal-400",
+                description: "High-speed 30W PD charging cable with reinforced aluminum connector housings."
+            }
+        ];
+
+        const categories = ["All", "Adapters & Chargers", "Mobile Cases", "Screen Protectors", "Cables & Audio"];
+
+        // Store & Auth State
+        let activeCategory = "All";
+        let activeDevice = "All";
+        let searchQuery = "";
+        let sortBy = "featured";
+
+        let cart = JSON.parse(localStorage.getItem("kalthi_cart_v2")) || [];
+        let usersDB = JSON.parse(localStorage.getItem("kalthi_users_db")) || [];
+        let currentUser = JSON.parse(localStorage.getItem("kalthi_current_user")) || null;
+
+        // Initialize Page
+        document.addEventListener("DOMContentLoaded", () => {
+            renderCategoryNav();
+            renderProducts();
+            updateCartUI();
+            updateAuthUI();
+
+            // Close user dropdown on outside click
+            document.addEventListener("click", (e) => {
+                const menu = document.getElementById("authLoggedInMenu");
+                const dropdown = document.getElementById("userDropdown");
+                if (menu && !menu.contains(e.target)) {
+                    dropdown.classList.add("hidden");
+                }
+            });
+        });
+
+        // =====================================================================
+        // AUTHENTICATION SYSTEM (SIGN IN / SIGN UP / PROFILE / ORDER HISTORY)
+        // =====================================================================
+        function updateAuthUI() {
+            const loggedOutBtns = document.getElementById("authLoggedOutBtns");
+            const loggedInMenu = document.getElementById("authLoggedInMenu");
+
+            if (currentUser) {
+                loggedOutBtns.classList.add("hidden");
+                loggedInMenu.classList.remove("hidden");
+
+                const initials = currentUser.name
+                    .split(" ")
+                    .map(n => n[0])
+                    .join("")
+                    .toUpperCase()
+                    .slice(0, 2);
+
+                document.getElementById("userAvatarInitials").textContent = initials || "KS";
+                document.getElementById("headerUserName").textContent = currentUser.name.split(" ")[0];
+                document.getElementById("dropdownUserName").textContent = currentUser.name;
+                document.getElementById("dropdownUserEmail").textContent = currentUser.email;
+            } else {
+                loggedOutBtns.classList.remove("hidden");
+                loggedInMenu.classList.add("hidden");
+            }
+        }
+
+        function openAuthModal(tab = "signin") {
+            switchAuthTab(tab);
+            document.getElementById("authModal").classList.remove("hidden");
+        }
+
+        function closeAuthModal() {
+            document.getElementById("authModal").classList.add("hidden");
+        }
+
+        function switchAuthTab(tab) {
+            const signInForm = document.getElementById("signInForm");
+            const signUpForm = document.getElementById("signUpForm");
+            const tabSignInBtn = document.getElementById("tabSignInBtn");
+            const tabSignUpBtn = document.getElementById("tabSignUpBtn");
+
+            if (tab === "signin") {
+                signInForm.classList.remove("hidden");
+                signUpForm.classList.add("hidden");
+                tabSignInBtn.className = "py-2 rounded-lg text-xs font-bold transition cursor-pointer bg-emerald-500 text-obsidian-950";
+                tabSignUpBtn.className = "py-2 rounded-lg text-xs font-bold transition cursor-pointer text-slate-400 hover:text-white";
+            } else {
+                signInForm.classList.add("hidden");
+                signUpForm.classList.remove("hidden");
+                tabSignUpBtn.className = "py-2 rounded-lg text-xs font-bold transition cursor-pointer bg-emerald-500 text-obsidian-950";
+                tabSignInBtn.className = "py-2 rounded-lg text-xs font-bold transition cursor-pointer text-slate-400 hover:text-white";
+            }
+        }
+
+        function handleSignUp(e) {
+            e.preventDefault();
+            const name = document.getElementById("signUpName").value.trim();
+            const email = document.getElementById("signUpEmail").value.trim().toLowerCase();
+            const phone = document.getElementById("signUpPhone").value.trim();
+            const password = document.getElementById("signUpPassword").value;
+
+            if (usersDB.some(u => u.email === email)) {
+                showToast("An account with this email already exists. Please Sign In.");
+                switchAuthTab("signin");
+                document.getElementById("signInEmail").value = email;
+                return;
+            }
+
+            const newUser = {
+                id: "USR-" + Date.now(),
+                name,
+                email,
+                phone,
+                password,
+                orders: []
+            };
+
+            usersDB.push(newUser);
+            localStorage.setItem("kalthi_users_db", JSON.stringify(usersDB));
+            setLoggedInUser(newUser);
+            closeAuthModal();
+            showToast(`Welcome to Kalthi Store, ${name}!`);
+        }
+
+        function handleSignIn(e) {
+            e.preventDefault();
+            const email = document.getElementById("signInEmail").value.trim().toLowerCase();
+            const password = document.getElementById("signInPassword").value;
+
+            const foundUser = usersDB.find(u => u.email === email && u.password === password);
+            if (!foundUser) {
+                showToast("Invalid email or password. Try Demo Login or Sign Up.");
+                return;
+            }
+
+            setLoggedInUser(foundUser);
+            closeAuthModal();
+            showToast(`Signed in as ${foundUser.name}`);
+        }
+
+        function loginDemoAccount() {
+            let demoUser = usersDB.find(u => u.email === "alex@kalthistore.co.uk");
+            if (!demoUser) {
+                demoUser = {
+                    id: "USR-DEMO",
+                    name: "Alex Morgan",
+                    email: "alex@kalthistore.co.uk",
+                    phone: "07440507262",
+                    password: "demopassword",
+                    orders: [
+                        {
+                            ref: "#KS-7104",
+                            date: "04 Dec 2026",
+                            total: 20.98,
+                            method: "Click & Collect (MK42 8JU)",
+                            itemsCount: 2
+                        }
+                    ]
+                };
+                usersDB.push(demoUser);
+                localStorage.setItem("kalthi_users_db", JSON.stringify(usersDB));
+            }
+            setLoggedInUser(demoUser);
+            closeAuthModal();
+            showToast("Signed in with Demo Member Account");
+        }
+
+        function setLoggedInUser(user) {
+            currentUser = user;
+            localStorage.setItem("kalthi_current_user", JSON.stringify(user));
+            updateAuthUI();
+        }
+
+        function logoutUser() {
+            currentUser = null;
+            localStorage.removeItem("kalthi_current_user");
+            document.getElementById("userDropdown").classList.add("hidden");
+            updateAuthUI();
+            showToast("Signed out of your account");
+        }
+
+        function toggleUserDropdown() {
+            document.getElementById("userDropdown").classList.toggle("hidden");
+        }
+
+        function openAccountModal(tab = "orders") {
+            document.getElementById("userDropdown").classList.add("hidden");
+            if (!currentUser) {
+                openAuthModal("signin");
+                return;
+            }
+
+            document.getElementById("profName").textContent = currentUser.name;
+            document.getElementById("profEmail").textContent = currentUser.email;
+            document.getElementById("profPhone").textContent = currentUser.phone;
+
+            renderAccountOrders();
+            switchAccountTab(tab);
+            document.getElementById("accountModal").classList.remove("hidden");
+        }
+
+        function closeAccountModal() {
+            document.getElementById("accountModal").classList.add("hidden");
+        }
+
+        function switchAccountTab(tab) {
+            const ordersPanel = document.getElementById("accountOrdersPanel");
+            const profilePanel = document.getElementById("accountProfilePanel");
+            const tabOrders = document.getElementById("accTabOrders");
+            const tabProfile = document.getElementById("accTabProfile");
+
+            if (tab === "orders") {
+                ordersPanel.classList.remove("hidden");
+                profilePanel.classList.add("hidden");
+                tabOrders.className = "py-2 rounded-lg text-xs font-bold bg-emerald-500 text-obsidian-950 cursor-pointer";
+                tabProfile.className = "py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white cursor-pointer";
+            } else {
+                ordersPanel.classList.add("hidden");
+                profilePanel.classList.remove("hidden");
+                tabProfile.className = "py-2 rounded-lg text-xs font-bold bg-emerald-500 text-obsidian-950 cursor-pointer";
+                tabOrders.className = "py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white cursor-pointer";
+            }
+        }
+
+        function renderAccountOrders() {
+            const container = document.getElementById("accountOrdersPanel");
+            const orders = currentUser?.orders || [];
+
+            if (orders.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-8 bg-obsidian-950 rounded-2xl border border-white/10">
+                        <i class="ph ph-package text-3xl text-slate-500 mb-2"></i>
+                        <p class="text-xs text-slate-400">No orders placed yet. Your future orders will appear here.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = orders.map(ord => `
+                <div class="bg-obsidian-950 border border-white/10 rounded-2xl p-4 flex items-center justify-between">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="font-bold text-sm text-emerald-400">${ord.ref}</span>
+                            <span class="text-[11px] text-slate-500">• ${ord.date}</span>
+                        </div>
+                        <p class="text-xs text-slate-300 mt-1">${ord.method} (${ord.itemsCount} items)</p>
+                    </div>
+                    <span class="font-display font-bold text-base text-white">£${Number(ord.total).toFixed(2)}</span>
+                </div>
+            `).join("");
+        }
+
+        // =====================================================================
+        // CATALOG RENDERING & FILTERING
+        // =====================================================================
+        function renderCategoryNav() {
+            const navContainer = document.getElementById("categoryNav");
+            navContainer.innerHTML = categories.map(cat => {
+                const isActive = activeCategory === cat;
+                return `
+                    <button 
+                        onclick="filterCategory('${cat}')"
+                        class="px-4 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
+                            isActive 
+                            ? 'bg-emerald-500 text-obsidian-950 shadow-sm' 
+                            : 'bg-white/5 text-slate-300 hover:bg-white/10 border border-white/5'
+                        }"
+                    >
+                        ${cat}
+                    </button>
+                `;
+            }).join("");
+        }
+
+        function filterCategory(category) {
+            activeCategory = category;
+            renderCategoryNav();
+            renderProducts();
+        }
+
+        function handleDeviceFilter(device) {
+            activeDevice = device;
+            renderProducts();
+        }
+
+        function handleSearch(value) {
+            searchQuery = value.trim().toLowerCase();
+            document.getElementById("desktopSearchInput").value = value;
+            document.getElementById("mobileSearchInput").value = value;
+            renderProducts();
+        }
+
+        function handleSort(value) {
+            sortBy = value;
+            renderProducts();
+        }
+
+        function resetFilters() {
+            activeCategory = "All";
+            activeDevice = "All";
+            searchQuery = "";
+            sortBy = "featured";
+            document.getElementById("desktopSearchInput").value = "";
+            document.getElementById("mobileSearchInput").value = "";
+            document.getElementById("deviceFilter").value = "All";
+            document.getElementById("sortSelect").value = "featured";
+            renderCategoryNav();
+            renderProducts();
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById("productGrid");
+            const emptyState = document.getElementById("emptyState");
+            const heading = document.getElementById("catalogHeading");
+            const countText = document.getElementById("productCountText");
+
+            let filtered = products.filter(p => {
+                const matchesCategory = activeCategory === "All" || p.category === activeCategory;
+                const matchesDevice = activeDevice === "All" || p.device === activeDevice || p.device === "Universal";
+                const matchesSearch = p.name.toLowerCase().includes(searchQuery) ||
+                                      p.description.toLowerCase().includes(searchQuery) ||
+                                      p.category.toLowerCase().includes(searchQuery);
+                return matchesCategory && matchesDevice && matchesSearch;
+            });
+
+            if (sortBy === "price-low") filtered.sort((a, b) => a.price - b.price);
+            else if (sortBy === "price-high") filtered.sort((a, b) => b.price - a.price);
+            else if (sortBy === "rating") filtered.sort((a, b) => b.rating - a.rating);
+
+            heading.textContent = activeCategory === "All" ? "All Mobile Accessories" : activeCategory;
+            countText.textContent = `Showing ${filtered.length} ${filtered.length === 1 ? 'item' : 'items'} in stock at Kalthi Store`;
+
+            if (filtered.length === 0) {
+                grid.innerHTML = "";
+                emptyState.classList.remove("hidden");
+                return;
+            }
+
+            emptyState.classList.add("hidden");
+            grid.innerHTML = filtered.map(product => `
+                <article class="bg-obsidian-900 border border-white/10 hover:border-emerald-500/40 rounded-3xl overflow-hidden transition-all duration-300 hover:-translate-y-1 flex flex-col group">
+                    <!-- Product Visual Header -->
+                    <div class="relative h-44 bg-gradient-to-br from-obsidian-850 to-obsidian-950 border-b border-white/5 flex items-center justify-center p-6">
+                        <span class="absolute top-3.5 left-3.5 bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-1 rounded-lg">
+                            ${product.badge}
+                        </span>
+                        <span class="absolute top-3.5 right-3.5 bg-white/5 text-slate-400 text-[10px] font-semibold px-2 py-1 rounded-lg">
+                            ${product.device}
+                        </span>
+                        <div class="w-18 h-18 p-4 rounded-2xl bg-obsidian-900 border border-white/10 shadow-xl flex items-center justify-center ${product.accent} group-hover:scale-110 transition">
+                            <i class="ph-duotone ${product.icon} text-4xl"></i>
+                        </div>
+                    </div>
+
+                    <!-- Product Body -->
+                    <div class="p-5 flex-1 flex flex-col">
+                        <div class="flex items-center justify-between gap-2 mb-1.5">
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-slate-400">${product.category}</span>
+                            <div class="flex items-center gap-1 text-xs font-bold text-slate-200">
+                                <i class="ph-fill ph-star text-amber-400"></i>
+                                <span>${product.rating.toFixed(1)}</span>
+                                <span class="text-slate-500 font-normal">(${product.reviews})</span>
+                            </div>
+                        </div>
+
+                        <h3 class="font-display font-bold text-white text-base leading-snug mb-2 group-hover:text-emerald-400 transition">${product.name}</h3>
+                        <p class="text-xs text-slate-400 leading-relaxed mb-5 flex-1">${product.description}</p>
+
+                        <!-- Price & Action -->
+                        <div class="pt-3.5 border-t border-white/10 flex items-center justify-between gap-3">
+                            <div>
+                                <span class="text-[10px] uppercase tracking-wider text-slate-500 block">Price</span>
+                                <span class="font-display text-xl font-bold text-white">£${product.price.toFixed(2)}</span>
+                            </div>
+                            <button 
+                                onclick="addToCart(${product.id})"
+                                class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-obsidian-950 text-xs font-extrabold transition flex items-center gap-1.5 cursor-pointer shadow-md shadow-emerald-500/15"
+                            >
+                                <i class="ph-bold ph-plus"></i>
+                                <span>Add to Bag</span>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+            `).join("");
+        }
+
+        // =====================================================================
+        // SHOPPING BAG & CHECKOUT WITH ACCOUNT PROMPT
+        // =====================================================================
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existing = cart.find(item => item.id === productId);
+            if (existing) existing.qty += 1;
+            else cart.push({ ...product, qty: 1 });
+
+            saveAndRenderCart();
+            showToast(`Added "${product.name}" to bag`);
+        }
+
+        function updateQty(productId, delta) {
+            const idx = cart.findIndex(item => item.id === productId);
+            if (idx === -1) return;
+            cart[idx].qty += delta;
+            if (cart[idx].qty <= 0) cart.splice(idx, 1);
+            saveAndRenderCart();
+        }
+
+        function removeFromCart(productId) {
+            cart = cart.filter(item => item.id !== productId);
+            saveAndRenderCart();
+        }
+
+        function saveAndRenderCart() {
+            localStorage.setItem("kalthi_cart_v2", JSON.stringify(cart));
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const badge = document.getElementById("cartBadge");
+            const container = document.getElementById("cartItemsContainer");
+            const footer = document.getElementById("cartFooter");
+            const subtotalEl = document.getElementById("cartSubtotal");
+            const deliveryEl = document.getElementById("cartDelivery");
+            const totalEl = document.getElementById("cartTotal");
+            const shippingMsg = document.getElementById("freeShippingMsg");
+            const shippingBar = document.getElementById("freeShippingBar");
+
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            badge.textContent = totalItems;
+
+            const threshold = 25;
+            const progress = Math.min((subtotal / threshold) * 100, 100);
+            shippingBar.style.width = `${progress}%`;
+
+            if (subtotal >= threshold) {
+                shippingMsg.innerHTML = `<i class="ph-fill ph-check-circle text-emerald-400"></i> Unlocked <strong>FREE UK Tracked Delivery!</strong>`;
+            } else {
+                const remaining = (threshold - subtotal).toFixed(2);
+                shippingMsg.innerHTML = `Add <strong>£${remaining}</strong> more for FREE UK Delivery (or Free Pickup)`;
+            }
+
+            if (cart.length === 0) {
+                footer.classList.add("hidden");
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12">
+                        <div class="w-16 h-16 rounded-2xl bg-white/5 text-slate-500 flex items-center justify-center mb-4">
+                            <i class="ph ph-bag text-3xl"></i>
+                        </div>
+                        <h4 class="font-display font-bold text-white text-base mb-1">Your bag is empty</h4>
+                        <p class="text-xs text-slate-400 max-w-xs mb-6">Explore GaN fast adapters, MagSafe cases, and 9H screen protectors.</p>
+                        <button onclick="toggleCart(false)" class="px-5 py-2.5 rounded-xl bg-emerald-500 text-obsidian-950 text-xs font-extrabold hover:bg-emerald-400 transition cursor-pointer">
+                            Browse Store
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+
+            footer.classList.remove("hidden");
+            const deliveryFee = subtotal >= threshold ? 0 : 2.99;
+            const finalTotal = subtotal + deliveryFee;
+
+            subtotalEl.textContent = `£${subtotal.toFixed(2)}`;
+            deliveryEl.textContent = deliveryFee === 0 ? "Free" : `£${deliveryFee.toFixed(2)}`;
+            totalEl.textContent = `£${finalTotal.toFixed(2)}`;
+            document.getElementById("modalOrderTotal").textContent = `£${finalTotal.toFixed(2)}`;
+
+            container.innerHTML = cart.map(item => `
+                <div class="flex items-center gap-3.5 bg-obsidian-950 border border-white/10 p-3.5 rounded-2xl">
+                    <div class="w-12 h-12 rounded-xl bg-obsidian-900 border border-white/10 ${item.accent} flex items-center justify-center shrink-0">
+                        <i class="ph-duotone ${item.icon} text-2xl"></i>
+                    </div>
+                    <div class="flex-1 min-w-0">
+                        <h4 class="font-bold text-white text-xs sm:text-sm truncate">${item.name}</h4>
+                        <span class="text-emerald-400 font-extrabold text-sm block mt-0.5">£${(item.price * item.qty).toFixed(2)}</span>
+                        
+                        <div class="flex items-center gap-2 mt-2">
+                            <button onclick="updateQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-obsidian-900 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white cursor-pointer">
+                                <i class="ph-bold ph-minus text-xs"></i>
+                            </button>
+                            <span class="text-xs font-bold text-white w-5 text-center">${item.qty}</span>
+                            <button onclick="updateQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-obsidian-900 border border-white/10 flex items-center justify-center text-slate-300 hover:text-white cursor-pointer">
+                                <i class="ph-bold ph-plus text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <button onclick="removeFromCart(${item.id})" class="p-2 text-slate-500 hover:text-rose-400 transition cursor-pointer" title="Remove">
+                        <i class="ph ph-trash text-lg"></i>
+                    </button>
+                </div>
+            `).join("");
+        }
+
+        function toggleCart(open) {
+            const overlay = document.getElementById("cartOverlay");
+            const drawer = document.getElementById("cartDrawer");
+            if (open) {
+                overlay.classList.remove("hidden");
+                setTimeout(() => drawer.classList.remove("translate-x-full"), 10);
+            } else {
+                drawer.classList.add("translate-x-full");
+                setTimeout(() => overlay.classList.add("hidden"), 300);
+            }
+        }
+
+        // Initiate Checkout: Prompt Guest to Create Account OR Proceed if Logged In
+        function initiateCheckout() {
+            toggleCart(false);
+
+            const promptView = document.getElementById("checkoutAccountPromptView");
+            const formView = document.getElementById("checkoutFormView");
+            const successView = document.getElementById("checkoutSuccessView");
+
+            successView.classList.add("hidden");
+
+            if (!currentUser) {
+                // Show Create Account prompt first for guests
+                promptView.classList.remove("hidden");
+                formView.classList.add("hidden");
+            } else {
+                // Logged-in user goes straight to pre-filled checkout
+                promptView.classList.add("hidden");
+                prepareCheckoutForm(true);
+            }
+
+            document.getElementById("checkoutModal").classList.remove("hidden");
+        }
+
+        // Create account directly inside checkout prompt
+        function handleCheckoutQuickSignUp(e) {
+            e.preventDefault();
+            const name = document.getElementById("chkCreateName").value.trim();
+            const email = document.getElementById("chkCreateEmail").value.trim().toLowerCase();
+            const phone = document.getElementById("chkCreatePhone").value.trim();
+            const password = document.getElementById("chkCreatePassword").value;
+
+            let existingUser = usersDB.find(u => u.email === email);
+            if (existingUser) {
+                setLoggedInUser(existingUser);
+                showToast(`Signed into existing account: ${existingUser.name}`);
+            } else {
+                const newUser = {
+                    id: "USR-" + Date.now(),
+                    name,
+                    email,
+                    phone,
+                    password,
+                    orders: []
+                };
+                usersDB.push(newUser);
+                localStorage.setItem("kalthi_users_db", JSON.stringify(usersDB));
+                setLoggedInUser(newUser);
+                showToast(`Account created for ${name}!`);
+            }
+
+            document.getElementById("checkoutAccountPromptView").classList.add("hidden");
+            prepareCheckoutForm(true);
+        }
+
+        // Guest skips initial prompt
+        function proceedAsGuest() {
+            document.getElementById("checkoutAccountPromptView").classList.add("hidden");
+            prepareCheckoutForm(false);
+        }
+
+        function prepareCheckoutForm(isMember) {
+            const formView = document.getElementById("checkoutFormView");
+            const badge = document.getElementById("checkoutAccountBadge");
+            const inlineBox = document.getElementById("inlineGuestSaveAccountBox");
+
+            formView.classList.remove("hidden");
+
+            if (isMember && currentUser) {
+                badge.textContent = `Member: ${currentUser.name}`;
+                document.getElementById("orderCustomerName").value = currentUser.name;
+                document.getElementById("orderCustomerPhone").value = currentUser.phone;
+                document.getElementById("orderCustomerEmail").value = currentUser.email;
+                inlineBox.classList.add("hidden");
+            } else {
+                badge.textContent = "Guest Checkout";
+                document.getElementById("orderCustomerName").value = "";
+                document.getElementById("orderCustomerPhone").value = "";
+                document.getElementById("orderCustomerEmail").value = "";
+                inlineBox.classList.remove("hidden");
+                document.getElementById("saveGuestAccountCheckbox").checked = false;
+                document.getElementById("inlineGuestPasswordWrap").classList.add("hidden");
+            }
+        }
+
+        function toggleInlineGuestPassword(checked) {
+            const wrap = document.getElementById("inlineGuestPasswordWrap");
+            const passInput = document.getElementById("inlineGuestPassword");
+            if (checked) {
+                wrap.classList.remove("hidden");
+                passInput.required = true;
+            } else {
+                wrap.classList.add("hidden");
+                passInput.required = false;
+            }
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById("checkoutModal").classList.add("hidden");
+        }
+
+        function toggleFulfillmentFields(method) {
+            const addrGroup = document.getElementById("deliveryAddressGroup");
+            const addrInput = document.getElementById("deliveryAddressInput");
+            const pickupNotice = document.getElementById("pickupNotice");
+
+            if (method === "delivery") {
+                addrGroup.classList.remove("hidden");
+                addrInput.required = true;
+                pickupNotice.classList.add("hidden");
+            } else {
+                addrGroup.classList.add("hidden");
+                addrInput.required = false;
+                pickupNotice.classList.remove("hidden");
+            }
+        }
+
+        function submitOrder(e) {
+            e.preventDefault();
+
+            const name = document.getElementById("orderCustomerName").value.trim();
+            const phone = document.getElementById("orderCustomerPhone").value.trim();
+            const email = document.getElementById("orderCustomerEmail").value.trim().toLowerCase();
+            const fulfillment = document.querySelector('input[name="fulfillment"]:checked').value;
+
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const deliveryFee = subtotal >= 25 ? 0 : 2.99;
+            const totalAmount = subtotal + deliveryFee;
+            const itemsCount = cart.reduce((sum, item) => sum + item.qty, 0);
+
+            const orderRef = "#KS-" + Math.floor(1000 + Math.random() * 9000);
+            const receiptStatus = document.getElementById("receiptAccountStatus");
+
+            // Check if guest opted into creating an account during step 2
+            if (!currentUser && document.getElementById("saveGuestAccountCheckbox").checked) {
+                const pwd = document.getElementById("inlineGuestPassword").value;
+                if (pwd && pwd.length >= 6) {
+                    const newUser = {
+                        id: "USR-" + Date.now(),
+                        name,
+                        email,
+                        phone,
+                        password: pwd,
+                        orders: []
+                    };
+                    usersDB.push(newUser);
+                    setLoggedInUser(newUser);
+                }
+            }
+
+            // Save order to logged-in user's history
+            if (currentUser) {
+                const orderRecord = {
+                    ref: orderRef,
+                    date: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
+                    total: totalAmount,
+                    method: fulfillment === "pickup" ? "Click & Collect (MK42 8JU)" : "UK Tracked Delivery",
+                    itemsCount
+                };
+
+                currentUser.orders = [orderRecord, ...(currentUser.orders || [])];
+                const dbIdx = usersDB.findIndex(u => u.email === currentUser.email);
+                if (dbIdx !== -1) usersDB[dbIdx] = currentUser;
+
+                localStorage.setItem("kalthi_users_db", JSON.stringify(usersDB));
+                localStorage.setItem("kalthi_current_user", JSON.stringify(currentUser));
+                receiptStatus.textContent = `✓ Saved to ${currentUser.name}'s Account Order History`;
+            } else {
+                receiptStatus.textContent = "Checked out as Guest";
+            }
+
+            // Clear cart
+            cart = [];
+            saveAndRenderCart();
+
+            document.getElementById("orderRefNumber").textContent = orderRef;
+            document.getElementById("checkoutFormView").classList.add("hidden");
+            document.getElementById("checkoutSuccessView").classList.remove("hidden");
+        }
+
+        // Copy Address Utility
+        function copyStoreAddress() {
+            const textArea = document.createElement("textarea");
+            textArea.value = "18 Buttermere Close, MK42 8JU";
+            document.body.appendChild(textArea);
+            textArea.select();
+            try {
+                document.execCommand("copy");
+                showToast("Copied: 18 Buttermere Close, MK42 8JU");
+            } catch (err) {
+                showToast("Postcode: MK42 8JU");
+            }
+            document.body.removeChild(textArea);
+        }
+
+        // Toast Notification
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById("toast");
+            document.getElementById("toastMessage").textContent = message;
+            toast.classList.remove("opacity-0", "translate-y-3");
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add("opacity-0", "translate-y-3");
+            }, 2800);
+        }
+    </script>
+</body>
+</html>
